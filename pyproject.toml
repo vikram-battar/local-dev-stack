@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-dev-stack"
+version = "1.0.0"
+description = "Generate and validate a Docker Compose local development stack from a small JSON spec."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Vikram Battar" }]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+local-dev-stack = "local_dev_stack.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["local_dev_stack*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
