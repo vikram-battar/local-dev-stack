@@ -1,0 +1,28 @@
+{
+  "name": "shop",
+  "services": [
+    {
+      "name": "db",
+      "type": "postgres"
+    },
+    {
+      "name": "cache",
+      "type": "redis"
+    },
+    {
+      "name": "mail",
+      "type": "mailhog"
+    },
+    {
+      "profile": "observability",
+      "type": "prometheus"
+    },
+    {
+      "depends_on": [
+        "prometheus"
+      ],
+      "profile": "observability",
+      "type": "grafana"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "pipeline",
+  "services": [
+    {
+      "name": "warehouse",
+      "port": 5433,
+      "type": "postgres"
+    },
+    {
+      "name": "events",
+      "type": "kafka"
+    },
+    {
+      "name": "aws",
+      "type": "localstack"
+    },
+    {
+      "name": "lake",
+      "type": "minio"
+    }
+  ]
+}

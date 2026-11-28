@@ -1,0 +1,18 @@
+# A deliberately bad compose file. Run the validator on it:
+#   local-dev-stack validate examples/bad-compose.yml
+# It should exit 2 with high-severity findings.
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_PASSWORD: hunter2
+    ports:
+      - "5432:5432"
+  cache:
+    image: redis
+    ports:
+      - "5432:6379"
+  worker:
+    image: myapp:1.0
+    privileged: true
+    network_mode: host
